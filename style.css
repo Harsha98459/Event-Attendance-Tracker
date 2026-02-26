@@ -1,0 +1,153 @@
+/* Import unique, professional fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;800&family=Syncopate:wght@700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 1. CREATIVE DYNAMIC BACKGROUND */
+.animated-bg {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  /* Deep cosmic palette */
+  background: linear-gradient(270deg, #0f0c29, #302b63, #24243e, #c33764);
+  background-size: 800% 800%;
+  animation: moveBg 15s ease infinite;
+  z-index: -1;
+}
+
+@keyframes moveBg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 2. ENHANCED TITLE ANIMATIONS */
+.welcome-text h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 85px; 
+  font-weight: 800;
+  letter-spacing: -3px;
+  line-height: 1;
+  color: #fff;
+  text-transform: uppercase;
+  /* Cinematic entrance */
+  animation: reveal 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+.welcome-text h2 {
+  font-family: 'Syncopate', sans-serif; 
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  margin-top: 20px;
+  /* Gradient text effect */
+  background: linear-gradient(90deg, #ffffff, #00d4ff, #ffffff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  animation: 
+    fadeInUp 1s ease-out 0.6s forwards,
+    shimmer 3s linear infinite;
+  opacity: 0;
+}
+
+/* 3. UNIQUE ANIMATION KEYFRAMES */
+@keyframes reveal {
+  0% {
+    transform: translateY(100%) skewY(10deg);
+    opacity: 0;
+    filter: blur(20px);
+  }
+  100% {
+    transform: translateY(0) skewY(0deg);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from { 
+    transform: translateY(30px); 
+    opacity: 0; 
+  }
+  to { 
+    transform: translateY(0); 
+    opacity: 1; 
+  }
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+/* 4. GLASSMORPHISM LOGIN CARD */
+.login-card {
+  font-family: "Segoe UI", sans-serif;
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 45px;
+  width: 420px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: white;
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.login-card:hover {
+  transform: scale(1.02);
+  border-color: rgba(0, 212, 255, 0.5);
+}
+
+/* 5. INTERACTIVE INPUTS */
+.login-card input {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important; /* Changed to white for better readability */
+  border-radius: 12px !important;
+  padding: 12px 20px;
+}
+
+.login-card input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.login-card input:focus {
+  background: rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4) !important;
+  outline: none;
+}
+
+/* 6. NEON GLOW BUTTON */
+.btn-primary {
+  height: 55px;
+  background: linear-gradient(45deg, #00d4ff, #0055ff) !important;
+  border: none !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: 0.4s;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 30px rgba(0, 85, 255, 0.6) !important;
+  transform: translateY(-3px);
+}
+
+/* Shake Animation for Login Failure (Used by your JS) */
+@keyframes shakeX {
+  from, to { transform: translate3d(0, 0, 0); }
+  10%, 30%, 50%, 70%, 90% { transform: translate3d(-10px, 0, 0); }
+  20%, 40%, 60%, 80% { transform: translate3d(10px, 0, 0); }
+}
+
+.animate__shakeX {
+  animation: shakeX 0.5s;
+}
